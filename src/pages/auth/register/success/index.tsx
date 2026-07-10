@@ -1,10 +1,10 @@
 import AuthLayout from "@/components/layouts/AuthLayout";
-import Register from "@/components/Views/Register";
+import RegisterSuccess from "@/components/Views/Auth/RegisterSucces";
 
 const RegisterSuccessPage = () => {
   return (
     <AuthLayout title="Acara | Register Success">
-      <h1>Register Success</h1>
+      <RegisterSuccess />
     </AuthLayout>
   );
 };

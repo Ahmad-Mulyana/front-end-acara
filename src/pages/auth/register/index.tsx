@@ -1,5 +1,5 @@
 import AuthLayout from "@/components/layouts/AuthLayout";
-import Register from "@/components/Views/Register";
+import Register from "@/components/Views/Auth/Register";
 
 const RegisterPage = () => {
   return (
