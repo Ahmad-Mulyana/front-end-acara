@@ -1,3 +1,3 @@
-import RegisterSuccess from "./registerSucces";
+import RegisterSuccess from "./RegisterSuccess";
 
 export default RegisterSuccess;
