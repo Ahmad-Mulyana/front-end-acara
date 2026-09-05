@@ -6,6 +6,7 @@ import { IRegister } from "@/types/Auth";
 import authServices from "@/services/auth.service";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/router";
+import { AxiosError } from "axios";
 
 const registerSchema = yup.object().shape({
   fullName: yup.string().required("Please input your fullname"),
@@ -17,6 +18,11 @@ const registerSchema = yup.object().shape({
   password: yup
     .string()
     .min(8, "Minimal 8 characters")
+    .matches(
+      /(?=.*[A-Z])/,
+      "Password must contain at least one uppercase letter",
+    )
+    .matches(/(?=.*\d)/, "Password must contain at least one number")
     .required("Please input your password"),
   confirmPassword: yup
     .string()
@@ -56,10 +62,19 @@ const useRegister = () => {
   const { mutate: mutateRegister, isPending: isPendingRegister } = useMutation({
     mutationFn: registerService,
     onError(error) {
+      let errorMessage = "Terjadi kesalahan pada server";
+
+      if (error instanceof AxiosError) {
+        errorMessage = error.response?.data?.message || error.message;
+      } else if (error instanceof Error) {
+        errorMessage = error.message;
+      }
+
       setError("root", {
-        message: error.message,
+        message: errorMessage,
       });
     },
+
     onSuccess: () => {
       router.push("/auth/register/success");
       reset();
