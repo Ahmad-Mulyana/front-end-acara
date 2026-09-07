@@ -1,6 +1,7 @@
 import AuthLayout from "@/components/layouts/AuthLayout";
 import Activation from "@/components/Views/Auth/Activation/Activation";
-import authServices from "@/services/auth.service";
+import environment from "@/config/environment";
+import axios from "axios";
 
 interface PropTypes {
   status: "success" | "failed";
@@ -16,7 +17,9 @@ const ActivationPage = (props: PropTypes) => {
 
 export async function getServerSideProps(context: { query: { code: string } }) {
   try {
-    const result = await authServices.activation({ code: context.query.code });
+    const result = await axios.post(`${environment.API_URL}/auth/activation`, {
+      code: context.query.code,
+    });
     if (result.data.data) {
       return {
         props: {
@@ -31,6 +34,7 @@ export async function getServerSideProps(context: { query: { code: string } }) {
       };
     }
   } catch (error) {
+    console.log("Activation Error Server-Side:", error);
     return {
       props: {
         status: "failed",
